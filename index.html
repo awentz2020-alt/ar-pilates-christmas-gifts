@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AR Pilates 聖誕節禮物</title>
+  <meta name="description" content="AR Pilates 聖誕節禮物抽獎活動 — 點選禮物盒揭曉專屬聖誕驚喜！" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="poster-frame" aria-label="AR Pilates 聖誕節禮物">
+      <div class="poster" id="poster">
+        <img
+          src="assets/bg.jpg"
+          alt="AR Pilates 聖誕節禮物"
+          class="poster-bg"
+          width="1199"
+          height="1312"
+          draggable="false"
+        />
+        <div class="gifts-layer" id="giftsLayer" role="list" aria-label="九個聖誕禮物盒"></div>
+        <canvas class="sparkle-canvas" id="sparkleCanvas" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <footer class="controls-bar" aria-label="活動控制列">
+      <span class="status-pill" id="statusText" aria-live="polite">已開啟 0 / 9</span>
+      <button type="button" class="reset-btn" id="openResetModalBtn">
+        <svg class="reset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>重置禮物</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Reset confirmation modal -->
+  <div class="modal-backdrop" id="resetModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" aria-describedby="resetModalDesc">
+      <div class="modal-ornament" aria-hidden="true">✦</div>
+      <h2 class="modal-title" id="resetModalTitle">重新開始抽獎？</h2>
+      <p class="modal-desc" id="resetModalDesc">
+        重置後，所有已揭曉的禮物盒都會恢復成未開啟狀態，可重新點選抽獎。
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-btn-primary" id="confirmResetOrderBtn">
+          重置（原本順序）
+        </button>
+        <button type="button" class="modal-btn modal-btn-secondary" id="confirmResetShuffleBtn">
+          隨機洗牌重置
+        </button>
+        <button type="button" class="modal-btn modal-btn-cancel" id="cancelResetBtn">
+          取消
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

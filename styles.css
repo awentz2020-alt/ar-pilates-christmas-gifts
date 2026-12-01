@@ -1,0 +1,429 @@
+:root {
+  --parchment: #f7eade;
+  --parchment-deep: #efe0d0;
+  --ink-brown: #4c3528;
+  --christmas-red: #a33227;
+  --christmas-red-dark: #86261d;
+  --christmas-gold: #c9963b;
+  --christmas-sage: #6b7d64;
+  --muted-taupe: #7c6b5d;
+  --card-bg: rgba(253, 248, 241, 0.94);
+  --card-shadow: 0 6px 18px rgba(76, 53, 40, 0.11);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(232, 212, 192, 0.4) 0%, transparent 50%);
+  color: var(--ink-brown);
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 2vw, 22px) clamp(8px, 2vw, 20px) clamp(14px, 2.5vw, 26px);
+  gap: 12px;
+}
+
+.poster-frame {
+  width: 100%;
+  max-width: min(760px, calc((100dvh - 76px) * 1199 / 1312));
+  min-width: min(300px, 100%);
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .poster-frame {
+    max-width: 100%;
+  }
+}
+
+.poster {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1199 / 1312;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow:
+    0 12px 34px rgba(76, 53, 40, 0.12),
+    0 2px 8px rgba(76, 53, 40, 0.06);
+  user-select: none;
+  container-type: inline-size;
+}
+
+.poster-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.gifts-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.sparkle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Individual Gift Slot anchored to exact pixel-mapped percentage coordinates */
+.gift-slot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Prize reveal card underneath the gift image */
+.prize-reveal {
+  position: absolute;
+  inset: 14% 3% 4% 3%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8% 7%;
+  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1.5px solid rgba(163, 50, 39, 0.34);
+  box-shadow:
+    var(--card-shadow),
+    inset 0 0 0 3px rgba(255, 250, 244, 0.9),
+    inset 0 0 0 4px rgba(201, 150, 59, 0.32);
+  opacity: 0;
+  transform: scale(0.76) translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+
+.gift-slot.is-opened .prize-reveal {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.gift-slot.is-restored .prize-reveal {
+  transition: none;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.prize-reveal.is-consolation {
+  background: rgba(250, 244, 236, 0.9);
+  border-color: rgba(124, 107, 93, 0.3);
+  box-shadow:
+    0 4px 14px rgba(76, 53, 40, 0.08),
+    inset 0 0 0 3px rgba(250, 244, 236, 0.92),
+    inset 0 0 0 4px rgba(124, 107, 93, 0.18);
+}
+
+.prize-ornament {
+  font-size: clamp(10px, 2.2cqi, 15px);
+  line-height: 1;
+  margin-bottom: 4%;
+  color: var(--christmas-gold);
+  letter-spacing: 0.25em;
+}
+
+.prize-reveal.is-consolation .prize-ornament {
+  color: rgba(124, 107, 93, 0.55);
+}
+
+.prize-label {
+  font-weight: 700;
+  font-size: clamp(11px, 3.2cqi, 22px);
+  line-height: 1.32;
+  color: var(--christmas-red);
+  letter-spacing: 0.04em;
+  word-break: keep-all;
+}
+
+.prize-reveal.is-consolation .prize-label {
+  color: var(--muted-taupe);
+  font-weight: 600;
+  font-size: clamp(12px, 3.5cqi, 24px);
+}
+
+.prize-amount {
+  display: block;
+  margin-top: 2px;
+  font-family: "Playfair Display", "Noto Serif TC", serif;
+  font-weight: 700;
+  font-size: clamp(14px, 4.4cqi, 31px);
+  line-height: 1.1;
+  color: var(--ink-brown);
+  letter-spacing: 0.02em;
+}
+
+.prize-divider {
+  width: 34%;
+  height: 1px;
+  margin-top: 6%;
+  background: linear-gradient(90deg, transparent, rgba(201, 150, 59, 0.65), transparent);
+}
+
+.prize-reveal.is-consolation .prize-divider {
+  background: linear-gradient(90deg, transparent, rgba(124, 107, 93, 0.35), transparent);
+}
+
+/* Clickable gift image button */
+.gift-button {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+  outline: none;
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.26s ease;
+}
+
+.gift-button:focus-visible {
+  filter: drop-shadow(0 0 10px rgba(163, 50, 39, 0.55));
+  transform: scale(1.045);
+}
+
+@media (hover: hover) {
+  .gift-button:hover:not(:disabled) {
+    transform: translateY(-2.5%) scale(1.04);
+    filter: drop-shadow(0 8px 14px rgba(76, 53, 40, 0.16));
+  }
+}
+
+.gift-button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.gift-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* Vanishing animation when clicked */
+.gift-slot.is-vanishing .gift-button {
+  pointer-events: none;
+  animation: giftVanish 0.48s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.gift-slot.is-opened .gift-button {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes giftVanish {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.1) rotate(-3.5deg);
+    filter: brightness(1.08) drop-shadow(0 6px 14px rgba(201, 150, 59, 0.35));
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.22) translateY(-14%) rotate(10deg);
+    filter: blur(4px) brightness(1.25);
+  }
+}
+
+/* Subtle Footer Controls below the poster */
+.controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  font-size: 0.88rem;
+  color: var(--muted-taupe);
+  letter-spacing: 0.08em;
+}
+
+.reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(163, 50, 39, 0.35);
+  background: rgba(255, 250, 244, 0.85);
+  color: var(--christmas-red);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(76, 53, 40, 0.06);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.reset-btn:hover {
+  background: #fffaf3;
+  box-shadow: 0 4px 12px rgba(163, 50, 39, 0.14);
+  transform: translateY(-1px);
+}
+
+.reset-btn:active {
+  transform: translateY(0);
+}
+
+.reset-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Reset Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(56, 38, 28, 0.42);
+  backdrop-filter: blur(3px);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 26px 24px 22px;
+  border-radius: 16px;
+  background: #fcf6ee;
+  border: 1.5px solid rgba(163, 50, 39, 0.28);
+  box-shadow:
+    0 20px 48px rgba(48, 30, 20, 0.24),
+    inset 0 0 0 4px rgba(255, 252, 247, 0.9),
+    inset 0 0 0 5px rgba(201, 150, 59, 0.26);
+  text-align: center;
+}
+
+.modal-ornament {
+  font-size: 1.1rem;
+  color: var(--christmas-gold);
+  margin-bottom: 6px;
+}
+
+.modal-title {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  color: var(--christmas-red);
+  letter-spacing: 0.06em;
+}
+
+.modal-desc {
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--muted-taupe);
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.modal-btn {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.14s ease, border-color 0.18s ease;
+}
+
+.modal-btn:active {
+  transform: scale(0.985);
+}
+
+.modal-btn-primary {
+  background: var(--christmas-red);
+  color: #fffaf3;
+}
+
+.modal-btn-primary:hover {
+  background: var(--christmas-red-dark);
+}
+
+.modal-btn-secondary {
+  background: #f4e6d5;
+  color: var(--ink-brown);
+  border-color: rgba(163, 50, 39, 0.25);
+}
+
+.modal-btn-secondary:hover {
+  background: #ecdac4;
+}
+
+.modal-btn-cancel {
+  background: transparent;
+  color: var(--muted-taupe);
+  font-weight: 600;
+}
+
+.modal-btn-cancel:hover {
+  background: rgba(76, 53, 40, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-button,
+  .prize-reveal {
+    transition: none;
+  }
+  .gift-slot.is-vanishing .gift-button {
+    animation-duration: 0.01s;
+  }
+}

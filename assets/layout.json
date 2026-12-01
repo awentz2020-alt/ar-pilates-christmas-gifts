@@ -1,0 +1,114 @@
+{
+  "width": 1199,
+  "height": 1312,
+  "gifts": [
+    {
+      "id": 1,
+      "file": "assets/gift-1.png",
+      "x": 98,
+      "y": 416,
+      "w": 287,
+      "h": 257,
+      "leftPct": 8.1735,
+      "topPct": 31.7073,
+      "widthPct": 23.9366,
+      "heightPct": 19.5884
+    },
+    {
+      "id": 2,
+      "file": "assets/gift-2.png",
+      "x": 458,
+      "y": 413,
+      "w": 295,
+      "h": 267,
+      "leftPct": 38.1985,
+      "topPct": 31.4787,
+      "widthPct": 24.6038,
+      "heightPct": 20.3506
+    },
+    {
+      "id": 3,
+      "file": "assets/gift-3.png",
+      "x": 817,
+      "y": 419,
+      "w": 293,
+      "h": 262,
+      "leftPct": 68.1401,
+      "topPct": 31.936,
+      "widthPct": 24.437,
+      "heightPct": 19.9695
+    },
+    {
+      "id": 4,
+      "file": "assets/gift-4.png",
+      "x": 93,
+      "y": 690,
+      "w": 289,
+      "h": 268,
+      "leftPct": 7.7565,
+      "topPct": 52.5915,
+      "widthPct": 24.1034,
+      "heightPct": 20.4268
+    },
+    {
+      "id": 5,
+      "file": "assets/gift-5.png",
+      "x": 459,
+      "y": 706,
+      "w": 283,
+      "h": 253,
+      "leftPct": 38.2819,
+      "topPct": 53.811,
+      "widthPct": 23.603,
+      "heightPct": 19.2835
+    },
+    {
+      "id": 6,
+      "file": "assets/gift-6.png",
+      "x": 827,
+      "y": 707,
+      "w": 293,
+      "h": 250,
+      "leftPct": 68.9741,
+      "topPct": 53.8872,
+      "widthPct": 24.437,
+      "heightPct": 19.0549
+    },
+    {
+      "id": 7,
+      "file": "assets/gift-7.png",
+      "x": 94,
+      "y": 986,
+      "w": 298,
+      "h": 276,
+      "leftPct": 7.8399,
+      "topPct": 75.1524,
+      "widthPct": 24.854,
+      "heightPct": 21.0366
+    },
+    {
+      "id": 8,
+      "file": "assets/gift-8.png",
+      "x": 452,
+      "y": 971,
+      "w": 300,
+      "h": 297,
+      "leftPct": 37.6981,
+      "topPct": 74.0091,
+      "widthPct": 25.0209,
+      "heightPct": 22.6372
+    },
+    {
+      "id": 9,
+      "file": "assets/gift-9.png",
+      "x": 811,
+      "y": 987,
+      "w": 307,
+      "h": 275,
+      "leftPct": 67.6397,
+      "topPct": 75.2287,
+      "widthPct": 25.6047,
+      "heightPct": 20.9604
+    }
+  ]
+}
